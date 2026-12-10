@@ -18,6 +18,7 @@ Modern LLMs have large context windows, yet keeping long-running chats inside co
 - **Two-way links between `sessions/` and `topics/`**: `sessions/` holds immutable, date-anchored dialogue logs (`YYYY-MM-DD-<slug>.md`), while `topics/` holds living concept cards (`<slug>.md`) that split as subjects grow. They link directly to each other with no central index file to maintain.
 - **Four granularity rules**: [CHARTER.md](CHARTER.md) requires keeping distinct points separate, preserving user metaphors verbatim, keeping the full reasoning arc, and scaling length with the actual chat — so agents do not flatten lively discussions into generic summaries.
 - **Plain text and immutable history**: No binaries or media files; archived `sessions/` files stay read-only, and all synthesis or restructuring happens in `topics/`.
+- **On-demand fact-checking**: [FACT_CHECK.md](FACT_CHECK.md) defines a zero-trust, carpet-sweep fact-checking protocol (L1/L2/L3 sourcing, failure-mode guards, and cascading correction) triggered whenever the user asks to verify facts.
 
 ## Repository layout
 
@@ -26,6 +27,7 @@ open-agent-chatroom/
 ├── README.md               # This file — English overview
 ├── README_ZH_CN.md         # Chinese overview
 ├── CHARTER.md              # Operational charter & ironclad rules for Agents
+├── FACT_CHECK.md           # Strict fact-checking protocol (load when triggered)
 ├── templates/              # Standard templates
 │   ├── session_template.md # Curated session format
 │   └── topic_template.md   # Concept node format
@@ -87,6 +89,7 @@ cat CHARTER.md
 
 - **When archiving**: Filter out pure engineering tasks and small talk. Draft the curated session in chat for user review first, then write `sessions/YYYY-MM-DD-<slug>.md` (using `templates/session_template.md`) and update or split the linked `topics/<slug>.md` cards (using `templates/topic_template.md`).
 - **When recalling**: Search `sessions/YYYY-MM-*` for time-based cues or `topics/` for concept threads, and weave prior metaphors and conclusions naturally into the conversation.
+- **When fact-checking**: Whenever the user asks to verify facts or questions an assumption, read `FACT_CHECK.md` in full and run a zero-trust sweep across all objective claims in the current thread.
 
 ## Verify
 

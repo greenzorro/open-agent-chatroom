@@ -18,6 +18,7 @@
 - **`sessions/` 和 `topics/` 双向直链**：`sessions/` 按日期存不可变的历史对话实录（`YYYY-MM-DD-<slug>.md`）；`topics/` 存持续生长、支持拆分的主题卡片（`<slug>.md`）。两边直接互链，不用维护中心索引。
 - **四条记录颗粒度规则**：[CHARTER.md](CHARTER.md) 约定「独立论点不合并、原创比喻不抽象、推导过程完整保留、篇幅跟实际体量走」，防止 Agent 把长聊压成干巴巴的几行总结。
 - **纯文本且历史不可改**：禁止存图片、音视频等二进制文件；归档后的 `sessions/` 只读不改，后续补充和重构只动 `topics/`。
+- **按需严格事实核查**：[FACT_CHECK.md](FACT_CHECK.md) 定义了零信任地毯式事实核查协议（L1/L2/L3 承重分级、四类 AI 失败模式防线与结论连锁修正），用户表达核查意图时即刻触发。
 
 ## 仓库结构
 
@@ -26,6 +27,7 @@ open-agent-chatroom/
 ├── README.md               # 英文概览与 Agent 接入指南
 ├── README_ZH_CN.md         # 本文件——中文概览
 ├── CHARTER.md              # Agent 操作章程与核心铁律
+├── FACT_CHECK.md           # 严格事实核查协议（触发时强制阅读执行）
 ├── templates/              # 标准模板库
 │   ├── session_template.md # 精编实录模板
 │   └── topic_template.md   # 主题卡片模板
